@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package example;
+
+option go_package = "grpc-interceptor/example/proto";
+
+service ExampleService {
+  rpc UnaryCall(UnaryRequest) returns (UnaryResponse) {}
+  rpc ServerStreamCall(StreamRequest) returns (stream StreamResponse) {}
+  rpc ClientStreamCall(stream StreamRequest) returns (StreamResponse) {}
+  rpc BidirectionalStreamCall(stream StreamRequest) returns (stream StreamResponse) {}
+}
+
+message UnaryRequest {
+  string message = 1;
+  bool simulate_error = 2;
+}
+
+message UnaryResponse {
+  string message = 1;
+}
+
+message StreamRequest {
+  string message = 1;
+  bool simulate_error = 2;
+}
+
+message StreamResponse {
+  string message = 1;
+}
